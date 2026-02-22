@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:ihsana/auth/login_screen.dart';
+import 'package:ihsana/test/naming/naming_lion_screen.dart';
+import 'package:ihsana/test/visuospatial/cube_copy_screen.dart';
+import 'auth/auth_gate.dart';
+
+import 'theme/app_theme.dart';
+import 'screens/splash_screen.dart';
+
+import 'home/home_screen.dart';
+import 'auth/signup_screen.dart';
+import 'auth/forgot_password_screen.dart';
+import 'home/sessions_history_screen.dart';
+import 'profile/profile_setup_screen.dart';
+import 'package:ihsana/test/memory/memory_encoding_screen.dart';
+import 'package:ihsana/test/attention/digit_span_forward_screen.dart';
+import 'package:ihsana/test/attention/digit_span_backward_screen.dart';
+import 'package:ihsana/test/attention/letter_a_screen.dart';
+import 'package:ihsana/test/language/sentence_repetition_screen_one.dart';
+import 'package:ihsana/test/language/sentence_repetition_screen_two.dart';
+import 'package:ihsana/test/language/verbal_fluency_screen.dart';
+import 'package:ihsana/test/abstraction/abstraction_question_one_screen.dart';
+import 'package:ihsana/test/memory/delayed_recall_screen.dart';
+import 'package:ihsana/test/orientation/orientation_screen.dart';
+import 'package:ihsana/test/abstraction/abstraction_question_one_screen.dart';
+import 'package:ihsana/test/abstraction/abstraction_question_two_screen.dart';
+import 'package:ihsana/test/visuospatial/trail_making_screen.dart';
+
+import 'package:ihsana/results/results_screen.dart';
+import 'package:ihsana/scoring/moca_result.dart';
+import 'pages/tmt_test_page.dart';
+
+import 'package:firebase_core/firebase_core.dart';
+
+// ⭐ جديد
+import 'services/notification_service.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+
+  // ⭐ جديد: تهيئة الإشعارات
+  await NotificationService.instance.init();
+
+  runApp(const IhsanaApp());
+}
+
+class IhsanaApp extends StatelessWidget {
+  const IhsanaApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+
+      // 🌍 اللغة العربية
+      locale: const Locale('ar'),
+      supportedLocales: const [
+        Locale('ar'),
+      ],
+
+      // ✅ هذا السطر كان ناقص
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+
+      // ➡️ اتجاه من اليمين لليسار
+      builder: (context, child) {
+        return Directionality(
+          textDirection: TextDirection.rtl,
+          child: child!,
+        );
+      },
+
+      theme: AppTheme.lightTheme,
+
+      home: const AuthGate(),
+
+      // باقي الأسطر المعلّقة كما هي
+    );
+  }
+}
+
